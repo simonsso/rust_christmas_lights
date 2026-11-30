@@ -8,8 +8,8 @@ panic-halt = "1.0.0"
 deposit-iter = {git="https://github.com/simonsso/deposit_iter.git", branch="master"}
 avrd = {version = "1.0.0", features = ["all-mcus"] }
 [dependencies.arduino-hal]
-git = "https://github.com/Rahix/avr-hal"
-tag = "ravedude-0.1.5"
+git = "https://github.com/simonsso/avr-hal"
+tag = "betadude-0.3.0"
 features = ["trinket"]  # This is the attiny.
 [profile.release]
 lto = true
