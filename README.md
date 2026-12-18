@@ -11,8 +11,8 @@ To use this, you need to
 * install AVR GCC
 
 ```
-rustup toolchain add nightly-2022-07-10
-rustup component add rust-src --toolchain nightly-2022-07-10-x86_64-unknown-linux-gnu
+rustup toolchain add nightly-2026-11-29
+rustup component add rust-src --toolchain nightly-2026-11-29-x86_64-unknown-linux-gnu
 sudo apt-get install avr-libc gcc-avr
 curl https://raw.githubusercontent.com/micronucleus/micronucleus/refs/heads/master/commandline/49-micronucleus.rules > 49-micronucleus.rules
 sudo mv 49-micronucleus.rules /etc/udev/rules.d/

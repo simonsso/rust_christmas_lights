@@ -19,20 +19,27 @@ fn main() -> ! {
         FadingLed::new(pins.d3.into_output().downgrade(), 23),
         FadingLed::new(pins.d4.into_output().downgrade(), 37),
     ];
-    for _ in 0..3 {
-        leds.iter_mut().for_each(|l| l.on());
-        arduino_hal::delay_ms(400);
-        leds.iter_mut().for_each(|l| l.off());
-        arduino_hal::delay_ms(400);
-    }
-    loop {
-        for _ in 0..256 {
-            leds.iter_mut().for_each(|l| l.tick_pwm());
-            arduino_hal::delay_us(30);
-        }
-        leds.iter_mut().for_each(|l| l.start_pwm_cycle());
 
-        arduino_hal::delay_ms(2);
+    // for _ in 0..3 {
+    //     leds.iter_mut().for_each(|l| {
+    //         l.off();
+    //     });
+    //     arduino_hal::delay_ms(300);
+    //     leds.iter_mut().for_each(|l| {
+    //         l.on();
+    //         arduino_hal::delay_ms(100);
+    //     });
+    //     arduino_hal::delay_ms(200);
+    // }
+    loop {
+        for _ in 0..10 {
+            for _ in 0..260 {
+                leds.iter_mut().for_each(|l| l.tick_pwm());
+                arduino_hal::delay_us(30);
+            }
+            leds.iter_mut().for_each(|l| l.start_pwm_cycle());
+        }
+        leds.iter_mut().for_each(|l| l.advance_fade());
     }
 }
 
@@ -47,7 +54,7 @@ impl<PIN: PinOps> FadingLed<PIN> {
         pin.set_low();
         FadingLed {
             pin,
-            internal: -INTERNAL_MAX,
+            internal: 0,
             increment,
             pwm: Deposit::default(),
         }
@@ -61,15 +68,14 @@ impl<PIN: PinOps> FadingLed<PIN> {
         self.pin.set_low();
     }
 
-    fn brightness(&self) -> u8 {
+    fn brightness(&self) -> u16 {
         // SINE[(self.internal.abs() as u32).to_le_bytes()[1] as usize]
-        (self.internal.abs() as u32).to_le_bytes()[1] / 2
+        ((self.internal.abs() as u32) >> 9) as u16
     }
 
     fn start_pwm_cycle(&mut self) {
         self.pwm = Deposit::new(self.brightness().into());
         self.pin.set_high();
-        self.advance_fade();
     }
 
     fn tick_pwm(&mut self) {
@@ -79,9 +85,10 @@ impl<PIN: PinOps> FadingLed<PIN> {
     }
 
     fn advance_fade(&mut self) {
-        if self.internal + self.increment > INTERNAL_MAX {
-            self.internal = -self.internal;
-        }
         self.internal += self.increment;
+
+        if self.internal > INTERNAL_MAX {
+            self.internal = -INTERNAL_MAX;
+        }
     }
 }
