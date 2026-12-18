@@ -19,13 +19,19 @@ fn main() -> ! {
         FadingLed::new(pins.d3.into_output().downgrade(), 23),
         FadingLed::new(pins.d4.into_output().downgrade(), 37),
     ];
-
+    for _ in 0..3 {
+        leds.iter_mut().for_each(|l| l.on());
+        arduino_hal::delay_ms(400);
+        leds.iter_mut().for_each(|l| l.off());
+        arduino_hal::delay_ms(400);
+    }
     loop {
-        leds.iter_mut().for_each(|l| l.start_pwm_cycle());
         for _ in 0..256 {
             leds.iter_mut().for_each(|l| l.tick_pwm());
             arduino_hal::delay_us(30);
         }
+        leds.iter_mut().for_each(|l| l.start_pwm_cycle());
+
         arduino_hal::delay_ms(2);
     }
 }
@@ -45,6 +51,14 @@ impl<PIN: PinOps> FadingLed<PIN> {
             increment,
             pwm: Deposit::default(),
         }
+    }
+
+    fn on(&mut self) {
+        self.pin.set_high();
+    }
+
+    fn off(&mut self) {
+        self.pin.set_low();
     }
 
     fn brightness(&self) -> u8 {
