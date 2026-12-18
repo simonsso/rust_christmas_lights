@@ -33,5 +33,5 @@ Due to limitations of the programmable memory on this microcontroller,
 
 ### Build run and flash
 ```
-DEVICE=attiny85 cargo +nightly-2022-07-10 run --release
+DEVICE=attiny85 cargo run --release
 ```
