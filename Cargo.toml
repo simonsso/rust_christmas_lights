@@ -11,7 +11,14 @@ deposit-iter = {git="https://github.com/simonsso/deposit_iter.git", branch="mast
 git = "https://github.com/Rahix/avr-hal"
 tag = "ravedude-0.3.0"
 features = ["trinket"]  # This is the attiny.
+
+[features]
+default = []
+debug = []
+
 [profile.release]
+opt-level = "z"
+codegen-units = 1
 lto = true
 panic = "abort"  # fixes eh_personality
 

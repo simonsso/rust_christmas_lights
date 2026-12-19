@@ -1,7 +1,7 @@
 #![no_std]
 #![no_main]
 
-const INTERNAL_MAX: i32 = 0xFF00;
+const INTERNAL_MAX: i32 = 0x1FF00;
 extern crate panic_halt;
 
 use arduino_hal::port::{mode, Pin, PinOps};
@@ -20,25 +20,17 @@ fn main() -> ! {
         FadingLed::new(pins.d4.into_output().downgrade(), 37),
     ];
 
-    // for _ in 0..3 {
-    //     leds.iter_mut().for_each(|l| {
-    //         l.off();
-    //     });
-    //     arduino_hal::delay_ms(300);
-    //     leds.iter_mut().for_each(|l| {
-    //         l.on();
-    //         arduino_hal::delay_ms(100);
-    //     });
-    //     arduino_hal::delay_ms(200);
-    // }
+    #[cfg(feature = "debug")]
+    leds.iter_mut().for_each(|l| {
+        l.blink(10);
+    });
+
     loop {
-        for _ in 0..10 {
-            for _ in 0..260 {
-                leds.iter_mut().for_each(|l| l.tick_pwm());
-                arduino_hal::delay_us(30);
-            }
-            leds.iter_mut().for_each(|l| l.start_pwm_cycle());
+        for _ in 0..260 {
+            leds.iter_mut().for_each(|l| l.tick_pwm());
+            arduino_hal::delay_us(30);
         }
+        leds.iter_mut().for_each(|l| l.start_pwm_cycle());
         leds.iter_mut().for_each(|l| l.advance_fade());
     }
 }
@@ -60,17 +52,19 @@ impl<PIN: PinOps> FadingLed<PIN> {
         }
     }
 
+    #[cfg(feature = "debug")]
     fn on(&mut self) {
         self.pin.set_high();
     }
 
+    #[cfg(feature = "debug")]
     fn off(&mut self) {
         self.pin.set_low();
     }
 
     fn brightness(&self) -> u16 {
         // SINE[(self.internal.abs() as u32).to_le_bytes()[1] as usize]
-        ((self.internal.abs() as u32) >> 9) as u16
+        ((self.internal.abs() as u32) >> 12) as u16
     }
 
     fn start_pwm_cycle(&mut self) {
@@ -89,6 +83,18 @@ impl<PIN: PinOps> FadingLed<PIN> {
 
         if self.internal > INTERNAL_MAX {
             self.internal = -INTERNAL_MAX;
+            #[cfg(feature = "debug")]
+            self.blink(3);
+        }
+    }
+
+    #[cfg(feature = "debug")]
+    fn blink(&mut self, times: usize) {
+        for _ in 0..times {
+            self.pin.set_high();
+            arduino_hal::delay_ms(100);
+            self.pin.set_low();
+            arduino_hal::delay_ms(100);
         }
     }
 }
