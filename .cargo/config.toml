@@ -1,5 +1,6 @@
 [build]
 target = "attiny85.json"
+rustflags = "-C target-cpu=attiny85"
 
 [unstable]
 build-std = ["core"]
@@ -8,6 +9,8 @@ json-target-spec = true
 [env]
 AVR_CPU_FREQUENCY_HZ = "16_000_000"
 
-[target.'cfg(target_arch = "avr")']
-rustflags = ["-C", "target-cpu=attiny85"]
+[target.attiny85.json]
 runner = "./micronucleus_runner.sh"
+
+[target.atmega32u4.json]
+runner = "./atmega32u4_runner.sh"

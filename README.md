@@ -3,6 +3,11 @@
 This is a rust reimplementaion for https://github.com/simonsso/christmas_lights targeting only the Digispark ATtiny low cost hardware platform.
 
 This project is created using [Tomasz Wiszkowski's templates](https://github.com/tomasz-wiszkowski/rust-attiny85-blink)
+
+It supports:
+* Digispark ATtiny85 (default)
+* TECNOIOT/CJMCU Beetle ATmega32U4 (Arduino Micro-compatible pinout)
+
 ### Requirements
 
 To use this, you need to 
@@ -34,4 +39,19 @@ Due to limitations of the programmable memory on this microcontroller,
 ### Build run and flash
 ```
 DEVICE=attiny85 cargo run --release
+```
+
+### TECNOIOT/CJMCU Beetle ATmega32U4
+
+The Beetle is built as an Arduino Micro-compatible ATmega32U4 board. The five
+fading LEDs use Arduino pins D9, D10, D11, D12, and D13.
+
+Build for the board:
+```
+RUSTFLAGS="-C target-cpu=atmega32u4" cargo build --release --no-default-features --features beetle --target atmega32u4.json
+```
+
+Flash through the Caterina bootloader (replace the serial port if needed):
+```
+BEETLE_PORT=/dev/ttyACM0 RUSTFLAGS="-C target-cpu=atmega32u4" cargo run --release --no-default-features --features beetle --target atmega32u4.json
 ```

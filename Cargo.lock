@@ -50,6 +50,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "atmega-hal"
+version = "0.1.0"
+source = "git+https://github.com/Rahix/avr-hal?tag=ravedude-0.3.0#34c496e53bad16128d0cbae4e10a9e4855e35e87"
+dependencies = [
+ "avr-device",
+ "avr-hal-generic",
+]
+
+[[package]]
 name = "attiny-hal"
 version = "0.1.0"
 source = "git+https://github.com/Rahix/avr-hal?tag=ravedude-0.3.0#34c496e53bad16128d0cbae4e10a9e4855e35e87"
@@ -63,7 +72,9 @@ name = "attiny85-xmas"
 version = "0.1.1"
 dependencies = [
  "arduino-hal",
+ "atmega-hal",
  "deposit-iter",
+ "embedded-hal 1.0.0",
  "panic-halt",
 ]
 
