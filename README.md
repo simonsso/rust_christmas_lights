@@ -47,9 +47,9 @@ The Beetle firmware fades LEDs connected to all 13 signal pads exposed on the
 PCB: D0, D1, D2/SDA, D3/SCL, D9, D10, D11, A0, A1, A2, D14/MISO, D15/SCK,
 and D16/MOSI. D12 and D13 are not broken out on this board. The I2C, UART, and
 SPI pins are used as GPIO because this firmware does not initialize those
-peripherals. The Beetle's PWM tick delay is shortened to 11 µs to roughly
-compensate for updating 13 LEDs instead of the ATtiny's 5. Put a
-current-limiting resistor in series with each LED.
+peripherals. Both targets use the same 11 µs PWM tick delay, keeping the
+13-LED Beetle loop responsive. Put a current-limiting resistor in series with
+each LED.
 
 Flash through the Caterina bootloader:
 ```

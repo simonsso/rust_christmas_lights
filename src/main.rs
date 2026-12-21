@@ -2,9 +2,6 @@
 #![no_main]
 
 const INTERNAL_MAX: i32 = 0x1FF00;
-#[cfg(feature = "attiny85")]
-const PWM_TICK_DELAY_US: u32 = 30;
-#[cfg(feature = "beetle")]
 const PWM_TICK_DELAY_US: u32 = 11;
 extern crate panic_halt;
 
@@ -49,11 +46,11 @@ fn main() -> ! {
 
     #[cfg(feature = "attiny85")]
     let mut leds = [
-        FadingLed::new(pins.d0.into_output().downgrade(), 13),
-        FadingLed::new(pins.d1.into_output().downgrade(), 17),
-        FadingLed::new(pins.d2.into_output().downgrade(), 19),
-        FadingLed::new(pins.d3.into_output().downgrade(), 23),
-        FadingLed::new(pins.d4.into_output().downgrade(), 29),
+        FadingLed::new(pins.d0.into_output().downgrade(), 67),
+        FadingLed::new(pins.d1.into_output().downgrade(), 71),
+        FadingLed::new(pins.d2.into_output().downgrade(), 73),
+        FadingLed::new(pins.d3.into_output().downgrade(), 61),
+        FadingLed::new(pins.d4.into_output().downgrade(), 53),
     ];
     #[cfg(feature = "beetle")]
     let mut leds = [
