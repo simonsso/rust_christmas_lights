@@ -1,16 +1,21 @@
 [build]
 target = "attiny85.json"
-rustflags = "-C target-cpu=attiny85"
 
 [unstable]
 build-std = ["core"]
 json-target-spec = true
 
+[alias]
+flashattiny = ["run", "--release", "--no-default-features", "--features", "attiny85", "--target", "attiny85.json"]
+flashbeetle = ["run", "--release", "--no-default-features", "--features", "beetle", "--target", "atmega32u4.json"]
+
 [env]
 AVR_CPU_FREQUENCY_HZ = "16_000_000"
 
-[target.attiny85.json]
+[target.'cfg(target_vendor = "digispark")']
+rustflags = ["-C", "target-cpu=attiny85"]
 runner = "./micronucleus_runner.sh"
 
-[target.atmega32u4.json]
+[target.'cfg(target_vendor = "tecnoiot")']
+rustflags = ["-C", "target-cpu=atmega32u4"]
 runner = "./atmega32u4_runner.sh"

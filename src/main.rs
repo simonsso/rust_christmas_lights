@@ -2,6 +2,10 @@
 #![no_main]
 
 const INTERNAL_MAX: i32 = 0x1FF00;
+#[cfg(feature = "attiny85")]
+const PWM_TICK_DELAY_US: u32 = 30;
+#[cfg(feature = "beetle")]
+const PWM_TICK_DELAY_US: u32 = 11;
 extern crate panic_halt;
 
 #[cfg(all(feature = "attiny85", feature = "beetle"))]
@@ -45,19 +49,27 @@ fn main() -> ! {
 
     #[cfg(feature = "attiny85")]
     let mut leds = [
-        FadingLed::new(pins.d0.into_output().downgrade(), 29),
-        FadingLed::new(pins.d1.into_output().downgrade(), 13),
-        FadingLed::new(pins.d2.into_output().downgrade(), 17),
+        FadingLed::new(pins.d0.into_output().downgrade(), 13),
+        FadingLed::new(pins.d1.into_output().downgrade(), 17),
+        FadingLed::new(pins.d2.into_output().downgrade(), 19),
         FadingLed::new(pins.d3.into_output().downgrade(), 23),
-        FadingLed::new(pins.d4.into_output().downgrade(), 37),
+        FadingLed::new(pins.d4.into_output().downgrade(), 29),
     ];
     #[cfg(feature = "beetle")]
     let mut leds = [
-        FadingLed::new(pins.pb5.into_output().downgrade(), 29),
-        FadingLed::new(pins.pb6.into_output().downgrade(), 13),
-        FadingLed::new(pins.pb7.into_output().downgrade(), 17),
-        FadingLed::new(pins.pd6.into_output().downgrade(), 23),
-        FadingLed::new(pins.pc7.into_output().downgrade(), 37),
+        FadingLed::new(pins.pd2.into_output().downgrade(), 31),
+        FadingLed::new(pins.pd3.into_output().downgrade(), 37),
+        FadingLed::new(pins.pd1.into_output().downgrade(), 41),
+        FadingLed::new(pins.pd0.into_output().downgrade(), 43),
+        FadingLed::new(pins.pb5.into_output().downgrade(), 47),
+        FadingLed::new(pins.pb6.into_output().downgrade(), 53),
+        FadingLed::new(pins.pb7.into_output().downgrade(), 59),
+        FadingLed::new(pins.pf7.into_output().downgrade(), 61),
+        FadingLed::new(pins.pf6.into_output().downgrade(), 67),
+        FadingLed::new(pins.pf5.into_output().downgrade(), 71),
+        FadingLed::new(pins.pb3.into_output().downgrade(), 73),
+        FadingLed::new(pins.pb1.into_output().downgrade(), 79),
+        FadingLed::new(pins.pb2.into_output().downgrade(), 83),
     ];
 
     #[cfg(feature = "debug")]
@@ -68,7 +80,7 @@ fn main() -> ! {
     loop {
         for _ in 0..260 {
             leds.iter_mut().for_each(|l| l.tick_pwm());
-            delay_us(30);
+            delay_us(PWM_TICK_DELAY_US);
         }
         leds.iter_mut().for_each(|l| l.start_pwm_cycle());
         leds.iter_mut().for_each(|l| l.advance_fade());

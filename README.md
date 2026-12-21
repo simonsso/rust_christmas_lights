@@ -38,20 +38,25 @@ Due to limitations of the programmable memory on this microcontroller,
 
 ### Build run and flash
 ```
-DEVICE=attiny85 cargo run --release
+cargo flashattiny
 ```
 
 ### TECNOIOT/CJMCU Beetle ATmega32U4
 
-The Beetle is built as an Arduino Micro-compatible ATmega32U4 board. The five
-fading LEDs use Arduino pins D9, D10, D11, D12, and D13.
+The Beetle firmware fades LEDs connected to all 13 signal pads exposed on the
+PCB: D0, D1, D2/SDA, D3/SCL, D9, D10, D11, A0, A1, A2, D14/MISO, D15/SCK,
+and D16/MOSI. D12 and D13 are not broken out on this board. The I2C, UART, and
+SPI pins are used as GPIO because this firmware does not initialize those
+peripherals. The Beetle's PWM tick delay is shortened to 11 µs to roughly
+compensate for updating 13 LEDs instead of the ATtiny's 5. Put a
+current-limiting resistor in series with each LED.
 
-Build for the board:
+Flash through the Caterina bootloader:
 ```
-RUSTFLAGS="-C target-cpu=atmega32u4" cargo build --release --no-default-features --features beetle --target atmega32u4.json
+cargo beetle
 ```
 
-Flash through the Caterina bootloader (replace the serial port if needed):
+This uses `/dev/ttyACM0` by default. Override the port when needed:
 ```
-BEETLE_PORT=/dev/ttyACM0 RUSTFLAGS="-C target-cpu=atmega32u4" cargo run --release --no-default-features --features beetle --target atmega32u4.json
+BEETLE_PORT=/dev/ttyACM1 cargo beetle
 ```

@@ -1,4 +1,6 @@
 #!/bin/sh
+set -e
+
 SRC="$1"
 
 avr-objcopy -j .text -j .data -O ihex "$SRC" "$SRC.ihex"
