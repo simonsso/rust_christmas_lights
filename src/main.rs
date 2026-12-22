@@ -20,9 +20,9 @@ use hw::{mode, Pin, PinOps};
 
 #[hw::entry]
 fn main() -> ! {
-    let dp = arduino_hal::Peripherals::take().unwrap();
-    let pins = arduino_hal::pins!(dp);
-    let mut leds = hw::leds();
+    let dp = hw::arduino_hal::Peripherals::take().unwrap();
+    let pins = hw::arduino_hal::pins!(dp);
+    let mut leds = hw::leds(pins);
 
     #[cfg(feature = "debug")]
     leds.iter_mut().for_each(|l| {

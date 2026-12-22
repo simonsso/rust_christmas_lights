@@ -1,4 +1,4 @@
-use arduino_hal_attiny as arduino_hal;
+pub(crate) use arduino_hal_attiny as arduino_hal;
 
 use crate::FadingLed;
 pub(crate) use arduino_hal::{

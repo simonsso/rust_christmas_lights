@@ -1,4 +1,4 @@
-use atmega_hal as arduino_hal;
+pub(crate) use atmega_hal as arduino_hal;
 use embedded_hal::delay::DelayNs;
 
 use crate::FadingLed;
@@ -17,7 +17,6 @@ pub(crate) fn delay_ms(ms: u32) {
 }
 
 pub(crate) fn leds(pins: atmega_hal::Pins) -> [FadingLed<impl PinOps>; 13] {
-
     [
         FadingLed::new(pins.pd2.into_output().downgrade(), 31),
         FadingLed::new(pins.pd3.into_output().downgrade(), 37),
