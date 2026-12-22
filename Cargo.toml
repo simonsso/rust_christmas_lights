@@ -8,13 +8,13 @@ panic-halt = "1.0.0"
 embedded-hal = "1.0"
 deposit-iter = {git="https://github.com/simonsso/deposit_iter.git", branch="master"}
 
-[dependencies.arduino-hal-attiny]
+[target.'cfg(target_vendor = "digispark")'.dependencies.arduino-hal-attiny]
 package = "arduino-hal"
 git = "https://github.com/Rahix/avr-hal"
 tag = "ravedude-0.3.0"
 features = ["trinket"]  # This is the attiny.
 
-[dependencies.atmega-hal]
+[target.'cfg(target_vendor = "tecnoiot")'.dependencies.atmega-hal]
 git = "https://github.com/Rahix/avr-hal"
 tag = "ravedude-0.3.0"
 features = ["atmega32u4", "rt"]
