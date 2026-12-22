@@ -1,12 +1,17 @@
-## Digispark ATtiny85 Christmas light
+## Digispark ATtiny85/ Beetle ATmega32U4  Christmas light
 
-This is a rust reimplementaion for https://github.com/simonsso/christmas_lights targeting only the Digispark ATtiny low cost hardware platform.
+This is a rust reimplementaion for https://github.com/simonsso/christmas_lights targeting the Digispark ATtiny low cost hardware platform.
 
 This project is created using [Tomasz Wiszkowski's templates](https://github.com/tomasz-wiszkowski/rust-attiny85-blink)
+
+It supports:
+* Digispark ATtiny85 (default)
+* TECNOIOT/CJMCU Beetle ATmega32U4 (Arduino Micro-compatible pinout)
+
 ### Requirements
 
-To use this, you need to 
-* download  `micronucleus` from [Github repo](https://github.com/micronucleus/micronucleus/tree/master). 
+To use this, you need to
+* download  `micronucleus` from [Github repo](https://github.com/micronucleus/micronucleus/tree/master) for attiny85 or avrdude for arduinio micro compatibles.
 * install Rust nightly from 2022
 * install AVR GCC
 
@@ -25,13 +30,12 @@ Due to limitations of the programmable memory on this microcontroller,
 * be sure to build and run `---release` version (`cargo build --release` or `cargo run --release`) - otherwise your code just won't fit.
 * the code interfaces registers directly to preserve programmable memory (believe it or not, it's also faster this way)
 
-### Other notes
-* This has only been used on Linux. Not sure how this will work on other platforms.
-* When using Arduino IDE, replace the Digispark-shipped `micronucleus` with the one you built. 
-* `micronucleus` repo has bootrom upgrades that can be used to update your `attiny85`
-* Updated `attiny85` won't work with obsolete version shipped by Digispark.
 
 ### Build run and flash
 ```
-DEVICE=attiny85 cargo run --release
+cargo flashattiny
+```
+or
+```
+cargo flashbeetle
 ```
