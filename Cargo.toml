@@ -20,10 +20,11 @@ tag = "ravedude-0.3.0"
 features = ["atmega32u4", "rt"]
 
 [features]
-default = ["attiny85"]
-attiny85 = []
-beetle = []
+default = []
 debug = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("digispark", "tecnoiot"))'] }
 
 [profile.release]
 opt-level = "z"

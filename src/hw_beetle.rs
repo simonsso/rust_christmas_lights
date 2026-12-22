@@ -16,7 +16,7 @@ pub(crate) fn delay_ms(ms: u32) {
     arduino_hal::delay::Delay::<arduino_hal::clock::MHz16>::new().delay_ms(ms);
 }
 
-pub(crate) fn leds(pins: atmega_hal::Pins) -> [FadingLed<impl PinOps>; 13] {
+pub(crate) fn leds(pins: arduino_hal::Pins) -> [FadingLed<impl PinOps>; 13] {
     [
         FadingLed::new(pins.pd2.into_output().downgrade(), 31),
         FadingLed::new(pins.pd3.into_output().downgrade(), 37),

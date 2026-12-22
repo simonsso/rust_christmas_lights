@@ -5,13 +5,13 @@ const INTERNAL_MAX: i32 = 0x1FF00;
 const PWM_TICK_DELAY_US: u32 = 11;
 extern crate panic_halt;
 
-#[cfg(all(feature = "attiny85", feature = "beetle"))]
-compile_error!("Select exactly one hardware target: attiny85 or beetle");
+#[cfg(not(any(target_vendor = "digispark", target_vendor = "tecnoiot")))]
+compile_error!("Select attiny85.json or atmega32u4.json as the build target");
 
-#[cfg(feature = "attiny85")]
+#[cfg(target_vendor = "digispark")]
 #[path = "hw_attiny.rs"]
 mod hw;
-#[cfg(feature = "beetle")]
+#[cfg(target_vendor = "tecnoiot")]
 #[path = "hw_beetle.rs"]
 mod hw;
 
