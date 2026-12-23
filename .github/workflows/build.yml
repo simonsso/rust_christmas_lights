@@ -1,0 +1,41 @@
+name: Build firmware
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - attiny85.json
+          - atmega32u4.json
+        debug:
+          - false
+          - true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-11-29
+          components: rust-src
+
+      - name: Install AVR toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gcc-avr avr-libc
+
+      - name: Build without debug
+        if: ${{ !matrix.debug }}
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Build with debug
+        if: ${{ matrix.debug }}
+        run: cargo build --release --features debug --target ${{ matrix.target }}

@@ -27,7 +27,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 ### ATTiny85 notes
 
 Due to limitations of the programmable memory on this microcontroller,
-* be sure to build and run `---release` version (`cargo build --release` or `cargo run --release`) - otherwise your code just won't fit.
+* be sure to build and run `---release` version - otherwise your code just won't fit.
 * the code interfaces registers directly to preserve programmable memory (believe it or not, it's also faster this way)
 
 
@@ -39,3 +39,11 @@ or
 ```
 cargo flashbeetle
 ```
+
+### Build
+
+```
+cargo build --release --target attiny85.json
+cargo build --release --target atmega32u4.json
+```
+
